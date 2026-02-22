@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Grade Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#0b1020;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+    }
+
+    .card{
+      background:#111a33;
+      padding:30px;
+      border-radius:15px;
+      width:350px;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h2{text-align:center;}
+
+    input{
+      width:100%;
+      padding:10px;
+      margin:8px 0;
+      border-radius:8px;
+      border:none;
+    }
+
+    button{
+      width:100%;
+      padding:10px;
+      margin-top:10px;
+      border:none;
+      border-radius:8px;
+      background:#7c5cff;
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    button:hover{background:#5a3fff;}
+
+    .result{
+      margin-top:15px;
+      padding:10px;
+      border-radius:8px;
+      text-align:center;
+      font-weight:bold;
+    }
+
+    .pass{background:green;}
+    .fail{background:red;}
+    .error{color:#ff7b7b;}
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Grade Calculator</h2>
+
+  <input type="number" id="grade1" placeholder="Enter Grade 1 (0-100)">
+  <input type="number" id="grade2" placeholder="Enter Grade 2 (0-100)">
+  <input type="number" id="grade3" placeholder="Enter Grade 3 (0-100)">
+  <p class="error" id="errorMsg"></p>
+
+  <button onclick="calculate()">Calculate Average</button>
+
+  <div id="resultBox"></div>
+</div>
+
+<script>
+function calculate(){
+  let g1 = Number(document.getElementById("grade1").value);
+  let g2 = Number(document.getElementById("grade2").value);
+  let g3 = Number(document.getElementById("grade3").value);
+  let error = document.getElementById("errorMsg");
+  let resultBox = document.getElementById("resultBox");
+
+  error.textContent="";
+  resultBox.innerHTML="";
+
+  if(isNaN(g1)||isNaN(g2)||isNaN(g3)){
+    error.textContent="All grades are required.";
+    return;
+  }
+
+  if(g1<0||g1>100||g2<0||g2>100||g3<0||g3>100){
+    error.textContent="Grades must be between 0 and 100.";
+    return;
+  }
+
+  let average = (g1+g2+g3)/3;
+  let status = average >= 50 ? "PASS" : "FAIL";
+  let className = average >= 50 ? "pass" : "fail";
+
+  resultBox.innerHTML = `
+    <div class="result ${className}">
+      Average: ${average.toFixed(2)}<br>
+      Status: ${status}
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
